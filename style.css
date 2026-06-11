@@ -1,0 +1,75 @@
+
+/* שלב 1: הגדרות בסיסיות וניקוי */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    direction: rtl; /* תמיכה בעברית */
+    background-color: #f4f7f6;
+}
+
+/* שלב 2: פריסת התפריט (Flexbox) וקיבוע (Sticky) */
+.navbar {
+    display: flex; /* הופך את הסרגל לגמיש [cite: 173, 495] */
+    justify-content: space-between; /* לוגו בצד אחד, קישורים בצד שני [cite: 174, 497] */
+    align-items: center; /* יישור גובה מושלם למרכז [cite: 175, 498] */
+    background-color: #2c3e50;
+    padding: 10px 50px;
+    color: white;
+    position: sticky; /* קיבוע התפריט למעלה [cite: 182, 303, 554] */
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* שלב 2+3: עיצוב הקישורים והרשימה */
+.nav-links {
+    display: flex; /* הפיכת פריטי הרשימה לשורה [cite: 176, 509] */
+    list-style-type: none; /* ביטול הנקודות של הרשימה [cite: 176, 512] */
+    margin: 0;
+    padding: 0;
+    gap: 35px; /* ריווח קבוע בין הקישורים [cite: 177, 513] */
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none; /* ביטול קו תחתון בקישורים [cite: 178, 524] */
+    font-size: 18px;
+    transition: 0.3s; /* אנימציה חלקה לשינוי צבע [cite: 526] */
+}
+
+/* שלב 3: אפקט ריחוף וסימון עמוד פעיל */
+.nav-links a:hover {
+    color: #3498db; /* שינוי צבע לתכלת בריחוף [cite: 180, 531] */
+    border-bottom: 2px solid #3498db; /* הוספת קו תחתון עדין [cite: 181, 549] */
+}
+
+.nav-links a.active {
+    font-weight: bold; /* הדגשת העמוד הנוכחי [cite: 171] */
+    color: #3498db;
+}
+
+/* שלב 4: שאילתת מדיה לרספונסיביות (מובייל) */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column; /* התפריט עובר לטור בטלפון [cite: 252, 329] */
+        padding: 20px;
+    }
+
+    .nav-links {
+        flex-direction: column; /* הקישורים מסתדרים אחד מתחת לשני [cite: 257, 334] */
+        gap: 15px;
+        text-align: center;
+        margin-top: 15px;
+    }
+}
+
+/* עיצוב כללי לתוכן הדפים */
+.container {
+    padding: 50px;
+    text-align: center;
+}
+
